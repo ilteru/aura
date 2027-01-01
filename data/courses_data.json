@@ -1,0 +1,68 @@
+[
+  {
+    "id": "d1",
+    "level": "temel",
+    "badge": "Modül 01 • Yakında",
+    "title": "Gökyüzü Koordinatları & Zaman",
+    "desc": "Ufuk, ekvatoral (RA/DEC) sistemler, yıldız zamanı ve gözlem planlama temelleri.",
+    "modules": [
+      "3 ders",
+      "Stellarium ödevi"
+    ]
+  },
+  {
+    "id": "d2",
+    "level": "temel",
+    "badge": "Modül 02 • Taslak",
+    "title": "Teleskop Optiği ve CCD/CMOS",
+    "desc": "Odak oranı, görüş alanı, çözünürlük sınırı ve pozlama süresi hesabı.",
+    "modules": [
+      "4 ders",
+      "Hesaplayıcı"
+    ]
+  },
+  {
+    "id": "d3",
+    "level": "veri",
+    "badge": "Modül 03 • Taslak",
+    "title": "Python ile Işık Eğrisi & Fotometri",
+    "desc": "TESS/Kepler açık verilerinden geçiş tespiti ve periyot analizi.",
+    "modules": [
+      "5 ders",
+      "Colab defteri"
+    ]
+  },
+  {
+    "id": "d4",
+    "level": "veri",
+    "badge": "Modül 04 • Planlandı",
+    "title": "Tayf Analizi ve Kırmızıya Kayma",
+    "desc": "Soğurma çizgileri, Doppler kayması ve yıldız sınıflandırması.",
+    "modules": [
+      "4 ders",
+      "Spektrum seti"
+    ]
+  },
+  {
+    "id": "d5",
+    "level": "ileri",
+    "badge": "Modül 05 • Planlandı",
+    "title": "Yörünge Mekaniği ve Fırlatma",
+    "desc": "Kepler denklemi, Hohmann transferi ve görev bütçesi.",
+    "modules": [
+      "4 ders",
+      "Simülasyon"
+    ]
+  },
+  {
+    "id": "d6",
+    "level": "ileri",
+    "badge": "Modül 06 • Planlandı",
+    "title": "arXiv Okuma & Araştırma Portföyü",
+    "desc": "Makale tarama, LaTeX ile özet yazımı ve GitHub sunum standardı.",
+    "modules": [
+      "3 ders",
+      "Rehber"
+    ]
+  }
+]
