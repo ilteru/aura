@@ -1,5 +1,22 @@
 [
   {
+    "id": 8,
+    "category": "haftalik",
+    "categoryLabel": "Haftalık Derinlik",
+    "cadence": "Her Pazartesi",
+    "readTime": "6 dk okuma",
+    "title": "JWST ile Ötegezegen Atmosfer Tayf Analizi: Lisans Öğrencileri İçin Giriş",
+    "summary": "Bu hafta lisans öğrencileri için güncel gözlem verileri, temel fizik sezgisi ve açık arşiv kaynaklarıyla derinleşiyoruz.",
+    "gradient": "from-indigo-950 via-slate-900 to-cyan-950/70",
+    "accent": "text-cyan-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><circle cx=\"60\" cy=\"35\" r=\"18\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"35\" r=\"5\" fill=\"#FDE68A\"/></svg>",
+    "content": [
+      "<strong>2027-01-01</strong> tarihli bu taslak, A.U.R.A. haftalık yayın ajanı tarafından otomatik oluşturuldu. Yayınlamadan önce bilimsel verileri ve kaynakları gözden geçirin.",
+      "Konuyu ders kitabı gibi kuru anlatmak yerine temel fizik sezgisiyle ve güncel gözlem referanslarıyla özetleyin.",
+      "<strong>Öğrenci Notu:</strong> NASA MAST, Gaia veya arXiv üzerinden ilgili açık veri setini/makaleyi inceleyerek kendi Python not defterinizi oluşturabilirsiniz."
+    ]
+  },
+  {
     "id": 7,
     "category": "haftalik",
     "categoryLabel": "Haftalık Derinlik",
