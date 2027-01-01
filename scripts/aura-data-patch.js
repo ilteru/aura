@@ -11,7 +11,7 @@ const AURA_CONFIG = {
   // Güvenlik notu: Gizli API anahtarını tarayıcıya koymayın.
   // Bunun yerine Cloudflare Worker / n8n / GitHub Actions repository_dispatch
   // proxy URL'sini yazın ve sunucu tarafında HMAC imza + rate-limit uygulayın.
-  mentorWebhookUrl: '', // Örn: 'https://aura-mentor-proxy.example.workers.dev/api/mentor-intake'
+  mentorWebhookUrl: 'https://aura-mentor-proxy.ilter-ugur.workers.dev',
   downloadTxtBackup: true
 };
 
