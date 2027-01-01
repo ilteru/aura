@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.U.R.A. — ASTRONOMİ VE UZAY BİLİMLERİ REHBERLİĞİ ATÖLYESİ</title>
+  <title>A.U.R.A. — Astronomi ve Uzay Bilimleri Rehberliği Atölyesi</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
@@ -188,16 +188,34 @@
     }
 
     /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
 
     /* Modal backdrop */
     .modal-backdrop {
       background: rgba(4, 7, 13, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Subtle grid overlay for data widgets */
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     /* Smooth View Transition */
@@ -207,16 +225,27 @@
       transform: translateY(12px);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .page-view.active { display: block; }
-    .page-view.visible { opacity: 1; transform: translateY(0); }
+    .page-view.active {
+      display: block;
+    }
+    .page-view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Active nav link underline */
-    .nav-link.active { color: var(--accent-text); position: relative; }
+    .nav-link.active {
+      color: var(--accent-text);
+      position: relative;
+    }
     .nav-link.active::after {
       content: '';
       position: absolute;
-      left: 0; right: 0; bottom: -6px;
-      height: 2px; border-radius: 9999px;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
       background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
     }
 
@@ -250,9 +279,11 @@
   <header class="dynamic-header sticky top-0 z-40 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Logo -->
+        <!-- Brand Logo (clickable to return home) -->
         <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group">
-          <div id="nav-logo-container" class="theme-logo-box w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-900/90 border border-slate-700/70 transition-colors overflow-hidden p-1"></div>
+          <div id="nav-logo-container" class="theme-logo-box w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-slate-900/90 border border-slate-700/70 transition-colors overflow-hidden p-1">
+            <!-- Populated by JS -->
+          </div>
           <div class="flex flex-col">
             <span class="font-display font-bold text-lg tracking-[0.14em] theme-invert-white text-white leading-none">A.U.R.A.</span>
             <span class="text-[10px] font-mono theme-accent-text tracking-widest uppercase mt-1 hidden sm:block">aura.web.tr</span>
@@ -273,6 +304,7 @@
 
         <!-- Actions: Dynamic Theme Switcher + CTA + Mobile Menu -->
         <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Dynamic Color Theme Selector -->
           <div class="relative">
             <button id="theme-toggle-btn" onclick="toggleThemeMenu()" class="glass-card px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-2 text-xs font-medium theme-text-main cursor-pointer" aria-label="Renk Temasını Değiştir">
               <span id="theme-dot" class="w-3 h-3 rounded-full ring-2 ring-white/40" style="background: var(--accent);"></span>
@@ -283,23 +315,23 @@
             </button>
             <div id="theme-menu" class="hidden theme-dropdown absolute right-0 mt-2 w-56 rounded-2xl p-2 space-y-1 z-50">
               <div class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider theme-text-muted">Dinamik Renk Teması</div>
-              <button onclick="setThemeOverride('auto')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
+              <button onclick="setThemeOverride('auto')" data-theme-opt="auto" class="theme-opt-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
                 <span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-400 via-amber-400 to-fuchsia-500"></span>
                 <span>Oto (Bölüme Özel)</span>
               </button>
-              <button onclick="setThemeOverride('daylight')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
+              <button onclick="setThemeOverride('daylight')" data-theme-opt="daylight" class="theme-opt-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
                 <span class="w-3 h-3 rounded-full bg-sky-500"></span>
                 <span>Gün Işığı Kozmos</span>
               </button>
-              <button onclick="setThemeOverride('nebula')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
+              <button onclick="setThemeOverride('nebula')" data-theme-opt="nebula" class="theme-opt-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
                 <span class="w-3 h-3 rounded-full bg-purple-500"></span>
                 <span>Nebula Moru</span>
               </button>
-              <button onclick="setThemeOverride('solar')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
+              <button onclick="setThemeOverride('solar')" data-theme-opt="solar" class="theme-opt-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
                 <span class="w-3 h-3 rounded-full bg-amber-500"></span>
                 <span>Solar Altın</span>
               </button>
-              <button onclick="setThemeOverride('aurora')" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
+              <button onclick="setThemeOverride('aurora')" data-theme-opt="aurora" class="theme-opt-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium theme-text-main hover:bg-slate-500/15 cursor-pointer text-left">
                 <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
                 <span>Kutup Turkuazı</span>
               </button>
@@ -336,33 +368,36 @@
   <main class="flex-1">
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: LANDING / LAUNCHPAD                                           -->
+    <!-- VIEW 1: LANDING / LAUNCHPAD (Lighter & Airier Cosmic Entry)           -->
     <!-- ===================================================================== -->
-    <section id="view-home" class="page-view active visible py-10 sm:py-14 lg:py-16">
+    <section id="view-home" class="page-view active visible py-10 sm:py-16 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Hero Launchpad Header -->
-        <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-14">
-          <div class="inline-flex flex-col items-center mb-5">
-            <div id="hero-logo-container" class="theme-logo-box w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-slate-900/70 border border-cyan-400/25 shadow-xl flex items-center justify-center p-3 mb-3 overflow-hidden"></div>
-            <p class="font-mono text-sm sm:text-base md:text-lg theme-accent-text tracking-[0.18em] uppercase font-bold">
-              ASTRONOMİ VE UZAY BİLİMLERİ REHBERLİĞİ ATÖLYESİ
-            </p>
+        <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+          <!-- Prominent A.U.R.A. Logo Emblem -->
+          <div class="inline-flex flex-col items-center mb-6">
+            <div id="hero-logo-container" class="theme-logo-box w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-slate-900/70 border border-cyan-400/25 shadow-xl flex items-center justify-center p-3 mb-3 overflow-hidden">
+              <!-- Populated by JS -->
+            </div>
+            <span class="font-mono text-[11px] sm:text-xs theme-accent-text tracking-[0.22em] uppercase font-semibold">
+              Astronomi ve Uzay Bilimleri Rehberliği Atölyesi
+            </span>
           </div>
 
-          <h1 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl theme-invert-white text-white tracking-tight leading-[1.12]">
+          <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl theme-invert-white text-white tracking-tight leading-[1.08]">
             Gökyüzünü Anla. Veriyle Keşfet.
             <span class="block mt-1 theme-hero-gradient">
               Kariyerini Yörüngeye Oturt.
             </span>
           </h1>
 
-          <p class="theme-invert-slate300 text-slate-300 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-            Günlük gökyüzü notları, haftalık analizler, modüler astronomi dersleri ve lisans öğrencilerine özel kariyer mentörlüğünü tek merkezde keşfet.
+          <p class="theme-invert-slate300 text-slate-300 text-base sm:text-lg mt-5 max-w-2xl mx-auto leading-relaxed">
+            Standart ve sıkıcı bilim sitelerinin aksine; günlük gökyüzü dozunu, haftalık derin analizleri ve lisans öğrencilerine özel kariyer mentörlüğünü tek bir merkezden keşfet.
           </p>
 
           <!-- Compact Daily Sky Note Live Ticker -->
-          <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2.5 rounded-2xl glass-card text-xs sm:text-sm max-w-2xl shadow-lg">
+          <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2.5 rounded-2xl glass-card text-xs sm:text-sm max-w-2xl shadow-lg">
             <span class="inline-flex items-center gap-2 font-mono text-[11px] theme-accent-text uppercase tracking-wider font-semibold">
               <span class="w-2 h-2 rounded-full animate-pulse" style="background: var(--accent);"></span>
               Günün Gökyüzü Notu
@@ -375,10 +410,10 @@
           </div>
         </div>
 
-        <!-- PORTAL CARDS GRID -->
+        <!-- PORTAL CARDS GRID (Each card navigates to its dedicated sub-page) -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
 
-          <!-- Portal Card 0: Astronomi Dersleri -->
+          <!-- Portal Card 0 (Added): Astronomi Dersleri -->
           <a href="#dersler" class="glass-card portal-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group cursor-pointer shadow-lg">
             <div>
               <div class="flex items-center justify-between mb-5">
@@ -538,7 +573,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: ASTRONOMİ DERSLERİ (#dersler)                                -->
+    <!-- VIEW 1.5 (Added): ASTRONOMİ DERSLERİ (#dersler)                        -->
     <!-- ===================================================================== -->
     <section id="view-dersler" class="page-view py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -568,7 +603,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: YAYINLAR (#yayinlar)                                          -->
+    <!-- VIEW 2: YAYINLAR (#yayinlar)                                          -->
     <!-- ===================================================================== -->
     <section id="view-yayinlar" class="page-view py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -603,7 +638,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 4: MENTÖRLÜK (#mentorluk)                                        -->
+    <!-- VIEW 3: MENTÖRLÜK (#mentorluk)                                        -->
     <!-- ===================================================================== -->
     <section id="view-mentorluk" class="page-view py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -652,7 +687,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 5: KARİYER PUSULASI (#pusula)                                    -->
+    <!-- VIEW 4: KARİYER PUSULASI (#pusula)                                    -->
     <!-- ===================================================================== -->
     <section id="view-pusula" class="page-view py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -710,7 +745,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 6: ETKİNLİKLER & GÖZLEM TAKVİMİ (#etkinlikler)                 -->
+    <!-- VIEW 5: ETKİNLİKLER & GÖZLEM TAKVİMİ (#etkinlikler)                 -->
     <!-- ===================================================================== -->
     <section id="view-etkinlikler" class="page-view py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -757,7 +792,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 7: HAKKIMIZDA (#hakkimizda)                                    -->
+    <!-- VIEW 6: HAKKIMIZDA (#hakkimizda)                                    -->
     <!-- ===================================================================== -->
     <section id="view-hakkimizda" class="page-view py-10 sm:py-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -767,19 +802,19 @@
         </button>
 
         <div class="glass-card rounded-3xl p-8 sm:p-12 mb-8">
-          <div class="flex items-center gap-4 mb-6">
+          <div class="flex items-center gap-4 mb-5">
             <div id="about-logo-container" class="theme-logo-box w-14 h-14 rounded-2xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-center p-2 overflow-hidden"></div>
             <div>
-              <div class="font-mono text-xs text-sky-300 uppercase tracking-widest">// A.U.R.A. Felsefesi</div>
+              <div class="font-mono text-xs text-sky-300 uppercase tracking-widest mb-1">// A.U.R.A. Felsefesi</div>
               <h1 class="font-display font-bold text-3xl sm:text-4xl text-white">Hakkımızda &amp; Misyonumuz</h1>
             </div>
           </div>
           <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p>
-              <strong class="text-white">A.U.R.A. (ASTRONOMİ VE UZAY BİLİMLERİ REHBERLİĞİ ATÖLYESİ)</strong>, gökyüzüne merak duyan herkesi güncel ve anlaşılır bilim içerikleriyle buluştururken, Astronomi, Uzay Bilimleri ve Fizik lisans öğrencilerine somut bir kariyer pusulası sunmak amacıyla kuruldu.
+              <strong class="text-white">A.U.R.A. (Astronomi ve Uzay Bilimleri Rehberliği Atölyesi)</strong>, gökyüzüne merak duyan herkesi güncel ve anlaşılır bilim içerikleriyle buluştururken, Astronomi, Uzay Bilimleri ve Fizik lisans öğrencilerine somut bir kariyer pusulası sunmak amacıyla kuruldu.
             </p>
             <p>
-              Bilimi sıkıcı ve ulaşılmaz bir dil yerine; günlük merak uyandıran notlar, haftalık derinlikli analizler, modüler astronomi dersleri, uygulamalı veri atölyeleri ve birebir mentörlük görüşmeleriyle yaşayan bir ekosisteme dönüştürmeyi hedefliyoruz.
+              Bilimi sıkıcı ve ulaşılmaz bir dil yerine; günlük merak uyandıran notlar, haftalık derinlikli analizler, uygulamalı veri atölyeleri ve birebir mentörlük görüşmeleriyle yaşayan bir ekosisteme dönüştürmeyi hedefliyoruz.
             </p>
           </div>
           <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between">
@@ -791,7 +826,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 8: BÜLTEN & İLETİŞİM (#bulten)                                 -->
+    <!-- VIEW 7: BÜLTEN & İLETİŞİM (#bulten)                                 -->
     <!-- ===================================================================== -->
     <section id="view-bulten" class="page-view py-10 sm:py-16">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -834,7 +869,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <div id="footer-logo-container" class="theme-logo-box w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center p-1 overflow-hidden"></div>
-        <span class="text-xs theme-text-muted font-mono">© 2027 A.U.R.A. — ASTRONOMİ VE UZAY BİLİMLERİ REHBERLİĞİ ATÖLYESİ</span>
+        <span class="text-xs theme-text-muted font-mono">© 2027 A.U.R.A. — Astronomi ve Uzay Bilimleri Rehberliği Atölyesi</span>
       </div>
       <div class="flex items-center gap-5 text-xs theme-text-muted">
         <a href="#home" class="hover:opacity-100 opacity-80 transition-opacity">Giriş</a>
@@ -916,6 +951,12 @@
 
   <!-- SPA JAVASCRIPT LOGIC -->
   <script>
+    // =========================================================================
+    // 0. EASY LOGO SWAP CONSTANT
+    // Orijinal aura.web.tr logonuzun doğrudan görsel URL'sini aşağıya
+    // yapıştırabilirsiniz. Boş bırakılırsa veya yüklenemezse özel inline SVG
+    // A.U.R.A. astronomi amblemi otomatik olarak gösterilir.
+    // =========================================================================
     const LOGO_IMAGE_URL = "logoaura.png";
 
     const AURA_SVG_LOGO = `
@@ -953,83 +994,165 @@
 
     ['nav-logo-container', 'hero-logo-container', 'about-logo-container', 'footer-logo-container'].forEach(renderLogoInto);
 
-    // 1. DYNAMIC THEMING ENGINE
+    // =========================================================================
+    // 1. DYNAMIC THEMING ENGINE (Per-Section Palettes + Space Backgrounds)
+    // =========================================================================
     const sectionThemes = {
       home: {
-        name: 'Gün Işığı Kozmos', isLight: true, accent: '#0284C7', accentSecondary: '#4F46E5',
-        accentSoft: 'rgba(14, 165, 233, 0.14)', accentBorder: 'rgba(14, 165, 233, 0.35)', accentText: '#0369A1',
-        surface: 'rgba(255, 255, 255, 0.78)', surfaceHover: 'rgba(255, 255, 255, 0.94)', surfaceBorder: 'rgba(15, 23, 42, 0.12)',
-        headerBg: 'rgba(248, 250, 252, 0.78)', footerBg: 'rgba(241, 245, 249, 0.85)', textMain: '#0F172A', textMuted: '#475569',
+        name: 'Gün Işığı Kozmos',
+        isLight: true,
+        accent: '#0284C7',
+        accentSecondary: '#4F46E5',
+        accentSoft: 'rgba(14, 165, 233, 0.14)',
+        accentBorder: 'rgba(14, 165, 233, 0.35)',
+        accentText: '#0369A1',
+        surface: 'rgba(255, 255, 255, 0.78)',
+        surfaceHover: 'rgba(255, 255, 255, 0.94)',
+        surfaceBorder: 'rgba(15, 23, 42, 0.12)',
+        headerBg: 'rgba(248, 250, 252, 0.78)',
+        footerBg: 'rgba(241, 245, 249, 0.85)',
+        textMain: '#0F172A',
+        textMuted: '#475569',
         bgOverlay: 'linear-gradient(180deg, rgba(240, 249, 255, 0.74) 0%, rgba(224, 242, 254, 0.62) 50%, rgba(248, 250, 252, 0.82) 100%)',
         bgFallback: 'radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.38) 0%, transparent 45%), radial-gradient(circle at 82% 15%, rgba(129, 140, 248, 0.28) 0%, transparent 45%), linear-gradient(135deg, #E0F2FE 0%, #F8FAFC 55%, #EEF2FF 100%)',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/1280px-The_Earth_seen_from_Apollo_17.jpg',
         starColor: 'rgba(15, 23, 42, 0.22)'
       },
       dersler: {
-        name: 'İndigo Müfredat', isLight: false, accent: '#6366F1', accentSecondary: '#06B6D4',
-        accentSoft: 'rgba(99, 102, 241, 0.18)', accentBorder: 'rgba(129, 140, 248, 0.42)', accentText: '#A5B4FC',
-        surface: 'rgba(12, 16, 38, 0.72)', surfaceHover: 'rgba(20, 26, 58, 0.86)', surfaceBorder: 'rgba(129, 140, 248, 0.22)',
-        headerBg: 'rgba(7, 10, 24, 0.84)', footerBg: 'rgba(5, 8, 18, 0.92)', textMain: '#EEF2FF', textMuted: '#A5B4FC',
+        name: 'İndigo Müfredat',
+        isLight: false,
+        accent: '#6366F1',
+        accentSecondary: '#06B6D4',
+        accentSoft: 'rgba(99, 102, 241, 0.18)',
+        accentBorder: 'rgba(129, 140, 248, 0.42)',
+        accentText: '#A5B4FC',
+        surface: 'rgba(12, 16, 38, 0.72)',
+        surfaceHover: 'rgba(20, 26, 58, 0.86)',
+        surfaceBorder: 'rgba(129, 140, 248, 0.22)',
+        headerBg: 'rgba(7, 10, 24, 0.84)',
+        footerBg: 'rgba(5, 8, 18, 0.92)',
+        textMain: '#EEF2FF',
+        textMuted: '#A5B4FC',
         bgOverlay: 'linear-gradient(180deg, rgba(7, 10, 24, 0.74) 0%, rgba(15, 23, 56, 0.64) 60%, rgba(5, 8, 18, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 20% 25%, rgba(99, 102, 241, 0.3) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.22) 0%, transparent 50%), #070A18',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg/1280px-Andromeda_Galaxy_%28with_h-alpha%29.jpg',
         starColor: 'rgba(224, 231, 255, 0.7)'
       },
       yayinlar: {
-        name: 'Safir & Cyan', isLight: false, accent: '#06B6D4', accentSecondary: '#3B82F6',
-        accentSoft: 'rgba(6, 182, 212, 0.16)', accentBorder: 'rgba(34, 211, 238, 0.4)', accentText: '#67E8F9',
-        surface: 'rgba(8, 20, 42, 0.68)', surfaceHover: 'rgba(12, 30, 62, 0.82)', surfaceBorder: 'rgba(56, 189, 248, 0.18)',
-        headerBg: 'rgba(4, 12, 28, 0.82)', footerBg: 'rgba(3, 9, 20, 0.9)', textMain: '#F1F5F9', textMuted: '#94A3B8',
+        name: 'Safir & Cyan',
+        isLight: false,
+        accent: '#06B6D4',
+        accentSecondary: '#3B82F6',
+        accentSoft: 'rgba(6, 182, 212, 0.16)',
+        accentBorder: 'rgba(34, 211, 238, 0.4)',
+        accentText: '#67E8F9',
+        surface: 'rgba(8, 20, 42, 0.68)',
+        surfaceHover: 'rgba(12, 30, 62, 0.82)',
+        surfaceBorder: 'rgba(56, 189, 248, 0.18)',
+        headerBg: 'rgba(4, 12, 28, 0.82)',
+        footerBg: 'rgba(3, 9, 20, 0.9)',
+        textMain: '#F1F5F9',
+        textMuted: '#94A3B8',
         bgOverlay: 'linear-gradient(180deg, rgba(3, 12, 28, 0.72) 0%, rgba(6, 22, 48, 0.64) 60%, rgba(3, 10, 22, 0.86) 100%)',
         bgFallback: 'radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.28) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.25) 0%, transparent 50%), #040B1A',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/1280px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg',
         starColor: 'rgba(224, 242, 254, 0.7)'
       },
       mentorluk: {
-        name: 'Solar Altın', isLight: false, accent: '#F59E0B', accentSecondary: '#EA580C',
-        accentSoft: 'rgba(245, 158, 11, 0.16)', accentBorder: 'rgba(251, 191, 36, 0.42)', accentText: '#FCD34D',
-        surface: 'rgba(28, 16, 6, 0.68)', surfaceHover: 'rgba(42, 24, 10, 0.82)', surfaceBorder: 'rgba(251, 191, 36, 0.2)',
-        headerBg: 'rgba(20, 11, 4, 0.82)', footerBg: 'rgba(14, 8, 3, 0.92)', textMain: '#FEF3C7', textMuted: '#D6B98C',
+        name: 'Solar Altın',
+        isLight: false,
+        accent: '#F59E0B',
+        accentSecondary: '#EA580C',
+        accentSoft: 'rgba(245, 158, 11, 0.16)',
+        accentBorder: 'rgba(251, 191, 36, 0.42)',
+        accentText: '#FCD34D',
+        surface: 'rgba(28, 16, 6, 0.68)',
+        surfaceHover: 'rgba(42, 24, 10, 0.82)',
+        surfaceBorder: 'rgba(251, 191, 36, 0.2)',
+        headerBg: 'rgba(20, 11, 4, 0.82)',
+        footerBg: 'rgba(14, 8, 3, 0.92)',
+        textMain: '#FEF3C7',
+        textMuted: '#D6B98C',
         bgOverlay: 'linear-gradient(180deg, rgba(22, 12, 4, 0.74) 0%, rgba(36, 18, 6, 0.64) 60%, rgba(16, 8, 3, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 25% 25%, rgba(245, 158, 11, 0.3) 0%, transparent 45%), radial-gradient(circle at 80% 30%, rgba(234, 88, 12, 0.25) 0%, transparent 48%), #120A04',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg/1280px-The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg',
         starColor: 'rgba(254, 243, 199, 0.65)'
       },
       pusula: {
-        name: 'Zümrüt Aurora', isLight: false, accent: '#10B981', accentSecondary: '#06B6D4',
-        accentSoft: 'rgba(16, 185, 129, 0.16)', accentBorder: 'rgba(52, 211, 153, 0.4)', accentText: '#6EE7B7',
-        surface: 'rgba(5, 24, 20, 0.7)', surfaceHover: 'rgba(8, 36, 30, 0.84)', surfaceBorder: 'rgba(52, 211, 153, 0.2)',
-        headerBg: 'rgba(3, 18, 15, 0.84)', footerBg: 'rgba(2, 12, 10, 0.92)', textMain: '#ECFDF5', textMuted: '#99C7B8',
+        name: 'Zümrüt Aurora',
+        isLight: false,
+        accent: '#10B981',
+        accentSecondary: '#06B6D4',
+        accentSoft: 'rgba(16, 185, 129, 0.16)',
+        accentBorder: 'rgba(52, 211, 153, 0.4)',
+        accentText: '#6EE7B7',
+        surface: 'rgba(5, 24, 20, 0.7)',
+        surfaceHover: 'rgba(8, 36, 30, 0.84)',
+        surfaceBorder: 'rgba(52, 211, 153, 0.2)',
+        headerBg: 'rgba(3, 18, 15, 0.84)',
+        footerBg: 'rgba(2, 12, 10, 0.92)',
+        textMain: '#ECFDF5',
+        textMuted: '#99C7B8',
         bgOverlay: 'linear-gradient(180deg, rgba(3, 18, 15, 0.74) 0%, rgba(6, 30, 26, 0.62) 60%, rgba(2, 12, 10, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.3) 0%, transparent 45%), radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.26) 0%, transparent 48%), #03120F',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Polarlicht_2.jpg/1280px-Polarlicht_2.jpg',
         starColor: 'rgba(209, 250, 229, 0.65)'
       },
       etkinlikler: {
-        name: 'Galaksi Moru', isLight: false, accent: '#A855F7', accentSecondary: '#EC4899',
-        accentSoft: 'rgba(168, 85, 247, 0.18)', accentBorder: 'rgba(192, 132, 252, 0.42)', accentText: '#E9D5FF',
-        surface: 'rgba(22, 10, 38, 0.7)', surfaceHover: 'rgba(34, 15, 58, 0.84)', surfaceBorder: 'rgba(192, 132, 252, 0.22)',
-        headerBg: 'rgba(15, 7, 26, 0.84)', footerBg: 'rgba(10, 4, 18, 0.92)', textMain: '#F5F3FF', textMuted: '#C4B5FD',
+        name: 'Galaksi Moru',
+        isLight: false,
+        accent: '#A855F7',
+        accentSecondary: '#EC4899',
+        accentSoft: 'rgba(168, 85, 247, 0.18)',
+        accentBorder: 'rgba(192, 132, 252, 0.42)',
+        accentText: '#E9D5FF',
+        surface: 'rgba(22, 10, 38, 0.7)',
+        surfaceHover: 'rgba(34, 15, 58, 0.84)',
+        surfaceBorder: 'rgba(192, 132, 252, 0.22)',
+        headerBg: 'rgba(15, 7, 26, 0.84)',
+        footerBg: 'rgba(10, 4, 18, 0.92)',
+        textMain: '#F5F3FF',
+        textMuted: '#C4B5FD',
         bgOverlay: 'linear-gradient(180deg, rgba(16, 6, 30, 0.74) 0%, rgba(28, 12, 48, 0.62) 60%, rgba(10, 4, 18, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 20% 25%, rgba(168, 85, 247, 0.3) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.22) 0%, transparent 50%), #0E051A',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Andromeda_Galaxy_%28with_h-alpha%29.jpg/1280px-Andromeda_Galaxy_%28with_h-alpha%29.jpg',
         starColor: 'rgba(243, 232, 255, 0.7)'
       },
       hakkimizda: {
-        name: 'Ay Gümüşü', isLight: false, accent: '#94A3B8', accentSecondary: '#38BDF8',
-        accentSoft: 'rgba(148, 163, 184, 0.18)', accentBorder: 'rgba(203, 213, 225, 0.35)', accentText: '#E2E8F0',
-        surface: 'rgba(15, 23, 42, 0.72)', surfaceHover: 'rgba(30, 41, 59, 0.85)', surfaceBorder: 'rgba(203, 213, 225, 0.2)',
-        headerBg: 'rgba(10, 15, 28, 0.84)', footerBg: 'rgba(6, 10, 20, 0.92)', textMain: '#F8FAFC', textMuted: '#CBD5E1',
+        name: 'Ay Gümüşü',
+        isLight: false,
+        accent: '#94A3B8',
+        accentSecondary: '#38BDF8',
+        accentSoft: 'rgba(148, 163, 184, 0.18)',
+        accentBorder: 'rgba(203, 213, 225, 0.35)',
+        accentText: '#E2E8F0',
+        surface: 'rgba(15, 23, 42, 0.72)',
+        surfaceHover: 'rgba(30, 41, 59, 0.85)',
+        surfaceBorder: 'rgba(203, 213, 225, 0.2)',
+        headerBg: 'rgba(10, 15, 28, 0.84)',
+        footerBg: 'rgba(6, 10, 20, 0.92)',
+        textMain: '#F8FAFC',
+        textMuted: '#CBD5E1',
         bgOverlay: 'linear-gradient(180deg, rgba(10, 15, 28, 0.74) 0%, rgba(15, 23, 42, 0.64) 60%, rgba(6, 10, 20, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 50% 20%, rgba(148, 163, 184, 0.25) 0%, transparent 50%), #0A0F1C',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/1280px-FullMoon2010.jpg',
         starColor: 'rgba(248, 250, 252, 0.65)'
       },
       bulten: {
-        name: 'Mars Mercanı', isLight: false, accent: '#F43F5E', accentSecondary: '#F97316',
-        accentSoft: 'rgba(244, 63, 94, 0.16)', accentBorder: 'rgba(251, 113, 133, 0.42)', accentText: '#FDA4AF',
-        surface: 'rgba(34, 10, 16, 0.72)', surfaceHover: 'rgba(48, 14, 22, 0.86)', surfaceBorder: 'rgba(251, 113, 133, 0.22)',
-        headerBg: 'rgba(24, 6, 10, 0.84)', footerBg: 'rgba(16, 4, 7, 0.92)', textMain: '#FFF1F2', textMuted: '#FECDD3',
+        name: 'Mars Mercanı',
+        isLight: false,
+        accent: '#F43F5E',
+        accentSecondary: '#F97316',
+        accentSoft: 'rgba(244, 63, 94, 0.16)',
+        accentBorder: 'rgba(251, 113, 133, 0.42)',
+        accentText: '#FDA4AF',
+        surface: 'rgba(34, 10, 16, 0.72)',
+        surfaceHover: 'rgba(48, 14, 22, 0.86)',
+        surfaceBorder: 'rgba(251, 113, 133, 0.22)',
+        headerBg: 'rgba(24, 6, 10, 0.84)',
+        footerBg: 'rgba(16, 4, 7, 0.92)',
+        textMain: '#FFF1F2',
+        textMuted: '#FECDD3',
         bgOverlay: 'linear-gradient(180deg, rgba(24, 6, 10, 0.74) 0%, rgba(40, 12, 18, 0.62) 60%, rgba(16, 4, 7, 0.88) 100%)',
         bgFallback: 'radial-gradient(circle at 20% 20%, rgba(244, 63, 94, 0.3) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(249, 115, 22, 0.24) 0%, transparent 48%), #180509',
         image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/1280px-OSIRIS_Mars_true_color.jpg',
@@ -1072,45 +1195,69 @@
       currentStarColor = theme.starColor;
 
       const bgEl = document.getElementById('space-bg');
-      if (bgEl) bgEl.style.backgroundImage = `url('${theme.image}')`;
+      if (bgEl) {
+        bgEl.style.backgroundImage = `url('${theme.image}')`;
+      }
 
       const labelEl = document.getElementById('theme-label');
-      if (labelEl) labelEl.textContent = themeOverride === 'auto' ? `Oto: ${theme.name}` : theme.name;
+      if (labelEl) {
+        labelEl.textContent = themeOverride === 'auto' ? `Oto: ${theme.name}` : theme.name;
+      }
     }
 
-    function toggleThemeMenu() { document.getElementById('theme-menu').classList.toggle('hidden'); }
+    function toggleThemeMenu() {
+      document.getElementById('theme-menu').classList.toggle('hidden');
+    }
+
     function setThemeOverride(mode) {
       themeOverride = mode;
       document.getElementById('theme-menu').classList.add('hidden');
       const currentView = window.location.hash.replace('#', '') || 'home';
       applyThemeForView(validViews.includes(currentView) ? currentView : 'home');
-      showToast(mode === 'auto' ? 'Tema: Bölüme Özel (Otomatik)' : 'Tema güncellendi!');
+      showToast(mode === 'auto' ? 'Tema: Bölüme Özel (Otomatik)' : `Tema güncellendi!`);
     }
 
     document.addEventListener('click', (e) => {
       const btn = document.getElementById('theme-toggle-btn');
       const menu = document.getElementById('theme-menu');
-      if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) menu.classList.add('hidden');
+      if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
     });
 
+    // =========================================================================
     // 2. HASH-BASED SPA ROUTER
+    // =========================================================================
     const validViews = ['home', 'dersler', 'yayinlar', 'mentorluk', 'pusula', 'etkinlikler', 'hakkimizda', 'bulten'];
 
     function navigateTo(viewName) {
       const target = validViews.includes(viewName) ? viewName : 'home';
-      if (window.location.hash !== `#${target}`) window.location.hash = target;
+      if (window.location.hash !== `#${target}`) {
+        window.location.hash = target;
+      }
       renderView(target);
     }
 
     function renderView(target) {
-      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active', 'visible'));
+      document.querySelectorAll('.page-view').forEach(sec => {
+        sec.classList.remove('active', 'visible');
+      });
+
       const activeSec = document.getElementById(`view-${target}`);
       if (activeSec) {
         activeSec.classList.add('active');
-        requestAnimationFrame(() => activeSec.classList.add('visible'));
+        requestAnimationFrame(() => {
+          activeSec.classList.add('visible');
+        });
       }
-      document.querySelectorAll('.nav-link').forEach(link => link.classList.toggle('active', link.dataset.nav === target));
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === target);
+      });
+
+      // Apply dynamic theme + space background for this section
       applyThemeForView(target);
+
       document.getElementById('mobile-menu').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1120,7 +1267,12 @@
       renderView(validViews.includes(hash) ? hash : 'home');
     });
 
+    const initialHash = window.location.hash.replace('#', '') || 'home';
+    renderView(validViews.includes(initialHash) ? initialHash : 'home');
+
+    // =========================================================================
     // 3. ANIMATED STARFIELD CANVAS
+    // =========================================================================
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let stars = [];
@@ -1157,8 +1309,14 @@
     }
 
     window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      animateStars();
+    });
 
-    // 4. ASTRONOMİ DERSLERİ (Fallback + data/courses.json uyumlu)
+    // =========================================================================
+    // 3.5 (Added). ASTRONOMİ DERSLERİ (Fallback + data/courses.json uyumlu)
+    // =========================================================================
     const courses = [
       { id: 'd1', level: 'temel', badge: 'Modül 01 • Yakında', title: 'Gökyüzü Koordinatları & Zaman', desc: 'Ufuk, ekvatoral (RA/DEC) sistemler, yıldız zamanı ve gözlem planlama temelleri.', modules: ['3 ders', 'Stellarium ödevi'] },
       { id: 'd2', level: 'temel', badge: 'Modül 02 • Taslak', title: 'Teleskop Optiği ve CCD/CMOS', desc: 'Odak oranı, görüş alanı, çözünürlük sınırı ve pozlama süresi hesabı.', modules: ['4 ders', 'Hesaplayıcı'] },
@@ -1200,10 +1358,12 @@
       renderCourses();
     }
 
-    // 5. YAYINLAR DATA, SEARCH, FILTER & READER MODAL
+    // =========================================================================
+    // 4. YAYINLAR DATA, SEARCH, FILTER & READER MODAL
+    // =========================================================================
     const articles = [
       { id: 1, category: 'haftalik', categoryLabel: 'Haftalık Derinlik', cadence: 'Her Pazartesi', readTime: '6 dk okuma', title: 'Neden Nötron Yıldızları Çarpıştığında Evrenin Altını Üretilir?', summary: 'Parmağınızdaki yüzük ya da telefonunuzdaki altın atomları kilonova adı verilen kozmik çarpışmalarda dövüldü.', gradient: 'from-amber-900/50 via-slate-900 to-indigo-950', accent: 'text-amber-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><circle cx="48" cy="35" r="14" fill="none" stroke="#FBBF24" stroke-width="2"/><circle cx="72" cy="35" r="14" fill="none" stroke="#38BDF8" stroke-width="2"/><circle cx="60" cy="35" r="4" fill="#FEF3C7"/></svg>`, content: ['Demire kadar olan elementleri yıldızların çekirdeklerinde füzyonla üretmek kolaydır. Daha ağır elementler için çok daha aşırı bir enerji gerekir.', 'İki nötron yıldızı çarpıştığında oluşan kilonova olayı, hızlı nötron yakalama süreciyle (r-process) ağır elementleri saniyeler içinde üretir.', '<strong>Öğrenci Notu:</strong> GW170817 olayının açık verilerini LIGO arşivinden indirip temel spektrum grafiğini çizebilirsin.'] },
-      { id: 2, category: 'gunluk', categoryLabel: 'Günlük Doz', cadence: 'Günlük 2 dk', readTime: '3 dk okuma', title: 'Kara Deliklerin Etrafında Zaman Nasıl Bükülür?', summary: 'Uzay-zaman dokusunu kütleçekimsel zaman genişlemesiyle sadeleştirdik.', gradient: 'from-indigo-950 via-slate-950 to-cyan-950/60', accent: 'text-indigo-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><ellipse cx="60" cy="35" rx="34" ry="9" fill="none" stroke="#818CF8" stroke-width="2" transform="rotate(-12 60 35)"/><circle cx="60" cy="35" r="13" fill="#050814" stroke="#F59E0B" stroke-width="2.5"/></svg>`, content: ['Olay ufkuna yaklaştıkça uzaktaki gözlemciye göre saatlerin daha yavaş çalışır.', 'Kendi bakış açından zaman normal akar; ancak dışarıdaki evrene baktığında galaksilerin yaşamını hızlandırılmış gibi izlersin.'] },
+      { id: 2, category: 'gunluk', categoryLabel: 'Günlük Doz', cadence: 'Günlük 2 dk', readTime: '3 dk okuma', title: 'Kara Deliklerin Etrafında Zaman Nasıl Bükülür?', summary: 'Uzay-zaman dokusunu kütleçekimsel zaman genişlemesiyle sadeleştirdik.', gradient: 'from-indigo-950 via-slate-900 to-cyan-950/60', accent: 'text-indigo-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><ellipse cx="60" cy="35" rx="34" ry="9" fill="none" stroke="#818CF8" stroke-width="2" transform="rotate(-12 60 35)"/><circle cx="60" cy="35" r="13" fill="#050814" stroke="#F59E0B" stroke-width="2.5"/></svg>`, content: ['Olay ufkuna yaklaştıkça uzaktaki gözlemciye göre saatlerin daha yavaş çalışır.', 'Kendi bakış açından zaman normal akar; ancak dışarıdaki evrene baktığında galaksilerin yaşamını hızlandırılmış gibi izlersin.'] },
       { id: 3, category: 'veri', categoryLabel: 'Makale & Veri Analizi', cadence: 'Haftalık Rehber', readTime: '7 dk okuma', title: 'Python ile İlk Işık Eğrisi Analizin: Arşivden Keşfe', summary: 'TESS uydusunun açık verilerini kullanarak bir ötegezegen geçişini 20 satır Python koduyla yakala.', gradient: 'from-cyan-950/80 via-slate-900 to-slate-950', accent: 'text-cyan-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><polyline points="12,24 38,24 46,48 74,48 82,24 108,24" fill="none" stroke="#22D3EE" stroke-width="2.5"/></svg>`, content: ['<code>lightkurve</code> kütüphanesi ile NASA MAST arşivine bağlanıp ham FITS dosyalarını indirebilirsin.', 'Geçiş derinliğini hesaplayarak gezegen-yıldız yarıçap oranını kolayca bulabilirsin.'] },
       { id: 4, category: 'gokyuzu', categoryLabel: 'Gökyüzü Notları', cadence: 'Her Cuma', readTime: '4 dk okuma', title: 'Bu Hafta Gökyüzünde Dürbünle Avlanacak 3 Hedef', summary: 'Teleskopun olmasa bile 10x50 dürbünle görebileceğin kış takımyıldızları, Ülker ve Orion.', gradient: 'from-blue-950/70 via-slate-900 to-indigo-950/60', accent: 'text-sky-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><circle cx="35" cy="25" r="2.5" fill="#7DD3FC"/><circle cx="52" cy="40" r="2.5" fill="#E0F2FE"/><circle cx="65" cy="30" r="2" fill="#BAE6FD"/><line x1="35" y1="25" x2="52" y2="40" stroke="rgba(125,211,252,0.5)"/></svg>`, content: ['Akşam 21:00 sularında doğu ufkunda Orion’un üçlü kuşağını hemen ayırt edebilirsin.', 'M45 Ülker ve M42 Orion Bulutsusu bu haftanın en parlak hedefleri.'] },
       { id: 5, category: 'gunluk', categoryLabel: 'Günlük Doz', cadence: 'Günlük 2 dk', readTime: '2 dk okuma', title: 'James Webb Uzay Teleskobu Neden Altın Ayna Kullanıyor?', summary: 'Kızılötesi ışığı en verimli yansıtan yüzey kaplamasının arkasındaki basit ama dahice fizik.', gradient: 'from-amber-950/60 via-slate-900 to-slate-950', accent: 'text-amber-300', svgIcon: `<svg viewBox="0 0 120 70" class="w-full h-full"><polygon points="60,14 74,22 74,38 60,46 46,38 46,22" fill="rgba(245,158,11,0.25)" stroke="#FBBF24" stroke-width="1.8"/></svg>`, content: ['Uzak galaksilerden gelen ışık kırmızıya kayarak kızılötesi bölgeye düşer.', 'Mikroskobik altın kaplama kızılötesi fotonları %98 oranında yansıtır.'] },
@@ -1266,7 +1426,7 @@
       document.getElementById('modal-article-category').textContent = a.categoryLabel;
       document.getElementById('modal-article-meta').textContent = `${a.cadence} • ${a.readTime}`;
       document.getElementById('modal-article-title').textContent = a.title;
-      document.getElementById('modal-article-body').innerHTML = (a.content || []).map(p => `<p>${p}</p>`).join('');
+      document.getElementById('modal-article-body').innerHTML = a.content.map(p => `<p>${p}</p>`).join('');
       const m = document.getElementById('reader-modal');
       m.classList.remove('hidden'); m.classList.add('flex');
     }
@@ -1275,7 +1435,9 @@
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
-    // 6. KARİYER PUSULASI
+    // =========================================================================
+    // 4. KARİYER PUSULASI
+    // =========================================================================
     let selectedYear = '1-2', selectedGoal = 'akademi';
     const yearLabels = { '1-2': '1–2. Sınıf', '3-4': '3–4. Sınıf', 'mezun': 'Yeni Mezun' };
     const goalLabels = { akademi: 'Akademi / YL-Dr', veri: 'Veri Bilimi', uzay: 'Uzay Sektörü', iletisim: 'Bilim İletişimi' };
@@ -1320,7 +1482,9 @@
       });
     });
 
-    // 7. ETKİNLİKLER TAKVİMİ
+    // =========================================================================
+    // 5. ETKİNLİKLER TAKVİMİ
+    // =========================================================================
     const events = [
       { day: '10', month: 'OCA', type: 'Atölye', title: 'Python ile FITS & Işık Eğrisi', loc: 'Çevrimiçi (Zoom)', color: 'text-cyan-300 border-cyan-400/30 bg-cyan-500/10' },
       { day: '17', month: 'OCA', type: 'Gözlem Gecesi', title: 'Kış Gökyüzü & Orion Turu', loc: 'Ankara / Açık Alan', color: 'text-indigo-300 border-indigo-400/30 bg-indigo-500/10' },
@@ -1369,10 +1533,12 @@
       showToast(added ? `"${title}" hatırlatıcısı kaldırıldı.` : `"${title}" için hatırlatıcı eklendi!`);
     }
 
-    // 8. GÖKYÜZÜ LAB WIDGET
+    // =========================================================================
+    // 6. GÖKYÜZÜ LAB WIDGET & QUIZ
+    // =========================================================================
     const skyData = {
-      target: `<div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-900 to-cyan-900/50 border border-cyan-400/35 flex items-center justify-center flex-shrink-0"><div class="w-3 h-3 rounded-full bg-amber-200 shadow-[0_0_16px_#fde68a]"></div></div><div><div class="font-mono text-[11px] text-amber-300 uppercase">Haftanın Dürbün Hedefi</div><div class="font-display font-bold text-lg text-white">M42 • Orion Bulutsusu</div><div class="text-xs text-slate-400 mt-0.5">Kış gecelerinin en parlak yıldız doğum evi.</div></div></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mt-3"><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">SAĞ AÇIKLIK (RA)</div><div class="text-cyan-200 font-semibold mt-1">05h 35m 17.3s</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">DİK AÇIKLIK (DEC)</div><div class="text-cyan-200 font-semibold mt-1">-05° 23′ 28″</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">PARLAKLIK</div><div class="text-white font-semibold mt-1">4.0 kadir</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">UZAKLIK</div><div class="text-white font-semibold mt-1">~1.344 ışık yılı</div></div></div>`,
-      pleiades: `<div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-900 to-indigo-950 border border-sky-400/35 flex items-center justify-center flex-shrink-0"><div class="w-2 h-2 rounded-full bg-sky-200 shadow-[0_0_14px_#bae6fd]"></div></div><div><div class="font-mono text-[11px] text-sky-300 uppercase">Açık Yıldız Kümesi</div><div class="font-display font-bold text-lg text-white">M45 • Ülker (Pleiades)</div><div class="text-xs text-slate-400 mt-0.5">Çıplak gözle bile seçilebilen mavi devler kümesi.</div></div></div><div class="grid grid-cols-2 gap-3 font-mono text-xs mt-3"><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">SAĞ AÇIKLIK (RA)</div><div class="text-cyan-200 font-semibold mt-1">03h 47m 24.0s</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">DİK AÇIKLIK (DEC)</div><div class="text-cyan-200 font-semibold mt-1">+24° 07′ 00″</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">PARLAKLIK</div><div class="text-white font-semibold mt-1">1.6 kadir</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">UZAKLIK</div><div class="text-white font-semibold mt-1">~444 ışık yılı</div></div></div>`,
+      target: `<div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-900 to-cyan-900/50 border border-cyan-400/35 flex items-center justify-center flex-shrink-0"><div class="w-3 h-3 rounded-full bg-amber-200 shadow-[0_0_16px_#fde68a]"></div></div><div><div class="font-mono text-[11px] text-amber-300 uppercase">Haftanın Dürbün Hedefi</div><div class="font-display font-bold text-lg text-white">M42 • Orion Bulutsusu</div><div class="text-xs text-slate-400 mt-0.5">Kış gecelerinin en parlak yıldız doğum evi.</div></div></div><div class="grid grid-cols-2 gap-3 font-mono text-xs"><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">SAĞ AÇIKLIK (RA)</div><div class="text-cyan-200 font-semibold mt-1">05h 35m 17.3s</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">DİK AÇIKLIK (DEC)</div><div class="text-cyan-200 font-semibold mt-1">-05° 23′ 28″</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">PARLAKLIK</div><div class="text-white font-semibold mt-1">4.0 kadir</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">UZAKLIK</div><div class="text-white font-semibold mt-1">~1.344 ışık yılı</div></div></div>`,
+      pleiades: `<div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-4 flex items-center gap-4"><div class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-900 to-indigo-950 border border-sky-400/35 flex items-center justify-center flex-shrink-0"><div class="w-2 h-2 rounded-full bg-sky-200 shadow-[0_0_14px_#bae6fd]"></div></div><div><div class="font-mono text-[11px] text-sky-300 uppercase">Açık Yıldız Kümesi</div><div class="font-display font-bold text-lg text-white">M45 • Ülker (Pleiades)</div><div class="text-xs text-slate-400 mt-0.5">Çıplak gözle bile seçilebilen mavi devler kümesi.</div></div></div><div class="grid grid-cols-2 gap-3 font-mono text-xs"><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">SAĞ AÇIKLIK (RA)</div><div class="text-cyan-200 font-semibold mt-1">03h 47m 24.0s</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">DİK AÇIKLIK (DEC)</div><div class="text-cyan-200 font-semibold mt-1">+24° 07′ 00″</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">PARLAKLIK</div><div class="text-white font-semibold mt-1">1.6 kadir</div></div><div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800"><div class="text-slate-500 text-[10px]">UZAKLIK</div><div class="text-white font-semibold mt-1">~444 ışık yılı</div></div></div>`,
       event: `<div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-5 space-y-2"><div class="flex items-center justify-between"><span class="font-mono text-[11px] text-indigo-300 uppercase">Yaklaşan Gök Olayı</span><span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 font-mono text-[10px]">3–4 Ocak</span></div><div class="font-display font-bold text-lg text-white">Quadrantid Göktaşı Yağmuru</div><p class="text-xs text-slate-400 leading-relaxed">Yılın ilk büyük yağmuru! Zirve saatlerinde karanlık bir bölgede saatte 60–100 arası göktaşı gözlemlenebilir.</p></div>`
     };
 
@@ -1382,10 +1548,14 @@
       contentEl.innerHTML = skyData[tab];
       document.querySelectorAll('.sky-tab').forEach(b => b.className = 'sky-tab flex-1 text-xs font-mono py-2.5 px-3 rounded-xl bg-slate-900/60 border border-slate-700/60 text-slate-400 hover:text-slate-200 transition-all cursor-pointer');
       const tabBtn = document.getElementById(`sky-tab-${tab}`);
-      if (tabBtn) tabBtn.className = 'sky-tab flex-1 text-xs font-mono py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 transition-all cursor-pointer';
+      if (tabBtn) {
+        tabBtn.className = 'sky-tab flex-1 text-xs font-mono py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 transition-all cursor-pointer';
+      }
     }
 
-    // 9. MODALS, FORMS, MOBILE MENU & INIT
+    // =========================================================================
+    // 7. MODALS, FORMS, MOBILE MENU & INIT
+    // =========================================================================
     function openApplicationModal(track) {
       if (track) {
         const sel = document.getElementById('app-track-select');
@@ -1441,8 +1611,7 @@
     });
 
     document.getElementById('newsletter-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('newsletter-email').value = '';
+      e.preventDefault(); document.getElementById('newsletter-email').value = '';
       showToast('Aramıza hoş geldin! İlk Pazar bülteninde görüşmek üzere.');
     });
 
@@ -1476,7 +1645,7 @@
       renderEvents();
       switchSkyCard('target');
       const initialPage = window.location.hash.replace('#', '') || 'home';
-      renderView(initialPage);
+      navigateTo(initialPage);
       if (typeof hydrateAuraData === 'function') {
         hydrateAuraData({
           articles,
