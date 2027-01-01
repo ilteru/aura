@@ -1,0 +1,136 @@
+name: A.U.R.A. Mentor Application Triage
+
+on:
+  repository_dispatch:
+    types: [mentor_application_received]
+  workflow_dispatch:
+    inputs:
+      submission_id:
+        description: 'Başvuru ID'
+        required: true
+        default: 'AURA-MANUAL-001'
+      name:
+        description: 'Ad Soyad'
+        required: true
+        default: 'Örnek Öğrenci'
+      department:
+        description: 'Bölüm / Sınıf'
+        required: true
+        default: 'Fizik / 3. Sınıf'
+      track:
+        description: 'İlgi Duyulan Rota'
+        required: true
+        default: 'Akademik / arXiv & Veri'
+      goal:
+        description: 'Kısa Hedef / Soru'
+        required: true
+        default: 'TESS ışık eğrisi analizi ve yüksek lisans hazırlığı.'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage-application:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Normalize payload
+        id: payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            EVENT_JSON='${{ toJson(github.event.client_payload) }}'
+            SUBMISSION_ID=$(echo "$EVENT_JSON" | jq -r '.submissionId // "AURA-UNKNOWN"')
+            SUBMITTED_AT=$(echo "$EVENT_JSON" | jq -r '.submittedAt // ""')
+            NAME=$(echo "$EVENT_JSON" | jq -r '.name // "Bilinmiyor"')
+            EMAIL=$(echo "$EVENT_JSON" | jq -r '.email // ""')
+            DEPT=$(echo "$EVENT_JSON" | jq -r '.department // ""')
+            TRACK=$(echo "$EVENT_JSON" | jq -r '.track // "Genel"')
+            GOAL=$(echo "$EVENT_JSON" | jq -r '.goal // ""')
+          else
+            SUBMISSION_ID="${{ inputs.submission_id }}"
+            SUBMITTED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            NAME="${{ inputs.name }}"
+            EMAIL="manual-dispatch@aura.web.tr"
+            DEPT="${{ inputs.department }}"
+            TRACK="${{ inputs.track }}"
+            GOAL="${{ inputs.goal }}"
+          fi
+
+          {
+            echo "submission_id=$SUBMISSION_ID"
+            echo "submitted_at=$SUBMITTED_AT"
+            echo "name=$NAME"
+            echo "email=$EMAIL"
+            echo "department=$DEPT"
+            echo "track=$TRACK"
+          } >> "$GITHUB_OUTPUT"
+
+          cat <<EOF > goal.txt
+          $GOAL
+          EOF
+
+      - name: Generate triage summary & .txt artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOAL_TEXT="$(cat goal.txt)"
+          cat <<EOF > "aura_mentorluk_${{ steps.payload.outputs.submission_id }}.txt"
+          A.U.R.A. - MENTÖRLÜK TRİYAJ ÖZETİ
+          ====================================
+          Başvuru ID      : ${{ steps.payload.outputs.submission_id }}
+          Tarih (UTC)     : ${{ steps.payload.outputs.submitted_at }}
+          Ad Soyad        : ${{ steps.payload.outputs.name }}
+          E-posta         : ${{ steps.payload.outputs.email }}
+          Bölüm / Sınıf   : ${{ steps.payload.outputs.department }}
+          İlgi Duyulan Rota: ${{ steps.payload.outputs.track }}
+
+          Hedef / Soru:
+          ${GOAL_TEXT}
+
+          Önerilen İlk Adımlar (Koçluk Taslağı):
+          - 15 dk tanışma ve mevcut Python/LaTeX/literatür durumunun tespiti
+          - Hedefe uygun 1 açık veri seti (Gaia / TESS / NASA ADS) veya CV kontrolü
+          - 4 haftalık somut çıktı hedefi belirleme
+          ====================================
+          EOF
+
+          cat "aura_mentorluk_${{ steps.payload.outputs.submission_id }}.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload triage artifact (retention 30 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mentor-triage-${{ steps.payload.outputs.submission_id }}
+          path: aura_mentorluk_*.txt
+          retention-days: 30
+
+      - name: Create private triage Issue (optional)
+        if: vars.CREATE_TRIAGE_ISSUE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SUBMISSION_ID: ${{ steps.payload.outputs.submission_id }}
+          NAME: ${{ steps.payload.outputs.name }}
+          DEPT: ${{ steps.payload.outputs.department }}
+          TRACK: ${{ steps.payload.outputs.track }}
+          GOAL_FILE: goal.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          GOAL_TEXT="$(cat "$GOAL_FILE")"
+          BODY=$(cat <<EOF
+          **Başvuru ID:** \`${SUBMISSION_ID}\`
+          **Ad Soyad:** ${NAME}
+          **Bölüm / Sınıf:** ${DEPT}
+          **Rota:** ${TRACK}
+
+          **Hedef / Soru:**
+          > ${GOAL_TEXT}
+          EOF
+          )
+          gh issue create \
+            --repo "$REPO" \
+            --title "[Mentörlük] ${SUBMISSION_ID} — ${NAME} (${TRACK})" \
+            --body "$BODY" \
+            --label "mentor-intake" || true
