@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "category": "haftalik",
+    "categoryLabel": "Haftalık Derinlik",
+    "cadence": "Her Pazartesi",
+    "readTime": "6 dk okuma",
+    "title": "Neden Nötron Yıldızları Çarpıştığında Evrenin Altını Üretilir?",
+    "summary": "Parmağınızdaki yüzük ya da telefonunuzdaki altın atomları kilonova adı verilen kozmik çarpışmalarda dövüldü.",
+    "gradient": "from-amber-900/50 via-slate-900 to-indigo-950",
+    "accent": "text-amber-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><circle cx=\"48\" cy=\"35\" r=\"14\" fill=\"none\" stroke=\"#FBBF24\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"35\" r=\"14\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"35\" r=\"4\" fill=\"#FEF3C7\"/></svg>",
+    "content": [
+      "Demire kadar olan elementleri yıldızların çekirdeklerinde füzyonla üretmek kolaydır. Daha ağır elementler için çok daha aşırı bir enerji gerekir.",
+      "İki nötron yıldızı çarpıştığında oluşan kilonova olayı, hızlı nötron yakalama süreciyle (r-process) ağır elementleri saniyeler içinde üretir.",
+      "<strong>Öğrenci Notu:</strong> GW170817 olayının açık verilerini LIGO arşivinden indirip temel spektrum grafiğini çizebilirsin."
+    ]
+  },
+  {
+    "id": 2,
+    "category": "gunluk",
+    "categoryLabel": "Günlük Doz",
+    "cadence": "Günlük 2 dk",
+    "readTime": "3 dk okuma",
+    "title": "Kara Deliklerin Etrafında Zaman Nasıl Bükülür?",
+    "summary": "Uzay-zaman dokusunu kütleçekimsel zaman genişlemesiyle sadeleştirdik.",
+    "gradient": "from-indigo-950 via-slate-950 to-cyan-950/60",
+    "accent": "text-indigo-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><ellipse cx=\"60\" cy=\"35\" rx=\"34\" ry=\"9\" fill=\"none\" stroke=\"#818CF8\" stroke-width=\"2\" transform=\"rotate(-12 60 35)\"/><circle cx=\"60\" cy=\"35\" r=\"13\" fill=\"#050814\" stroke=\"#F59E0B\" stroke-width=\"2.5\"/></svg>",
+    "content": [
+      "Olay ufkuna yaklaştıkça uzaktaki gözlemciye göre saatlerin daha yavaş çalışır.",
+      "Kendi bakış açından zaman normal akar; ancak dışarıdaki evrene baktığında galaksilerin yaşamını hızlandırılmış gibi izlersin."
+    ]
+  },
+  {
+    "id": 3,
+    "category": "veri",
+    "categoryLabel": "Makale & Veri Analizi",
+    "cadence": "Haftalık Rehber",
+    "readTime": "7 dk okuma",
+    "title": "Python ile İlk Işık Eğrisi Analizin: Arşivden Keşfe",
+    "summary": "TESS uydusunun açık verilerini kullanarak bir ötegezegen geçişini 20 satır Python koduyla yakala.",
+    "gradient": "from-cyan-950/80 via-slate-900 to-slate-950",
+    "accent": "text-cyan-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><polyline points=\"12,24 38,24 46,48 74,48 82,24 108,24\" fill=\"none\" stroke=\"#22D3EE\" stroke-width=\"2.5\"/></svg>",
+    "content": [
+      "<code>lightkurve</code> kütüphanesi ile NASA MAST arşivine bağlanıp ham FITS dosyalarını indirebilirsin.",
+      "Geçiş derinliğini hesaplayarak gezegen-yıldız yarıçap oranını kolayca bulabilirsin."
+    ]
+  },
+  {
+    "id": 4,
+    "category": "gokyuzu",
+    "categoryLabel": "Gökyüzü Notları",
+    "cadence": "Her Cuma",
+    "readTime": "4 dk okuma",
+    "title": "Bu Hafta Gökyüzünde Dürbünle Avlanacak 3 Hedef",
+    "summary": "Teleskopun olmasa bile 10x50 dürbünle görebileceğin kış takımyıldızları, Ülker ve Orion.",
+    "gradient": "from-blue-950/70 via-slate-900 to-indigo-950/60",
+    "accent": "text-sky-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><circle cx=\"35\" cy=\"25\" r=\"2.5\" fill=\"#7DD3FC\"/><circle cx=\"52\" cy=\"40\" r=\"2.5\" fill=\"#E0F2FE\"/><circle cx=\"65\" cy=\"30\" r=\"2\" fill=\"#BAE6FD\"/><line x1=\"35\" y1=\"25\" x2=\"52\" y2=\"40\" stroke=\"rgba(125,211,252,0.5)\"/></svg>",
+    "content": [
+      "Akşam 21:00 sularında doğu ufkunda Orion’un üçlü kuşağını hemen ayırt edebilirsin.",
+      "M45 Ülker ve M42 Orion Bulutsusu bu haftanın en parlak hedefleri."
+    ]
+  },
+  {
+    "id": 5,
+    "category": "gunluk",
+    "categoryLabel": "Günlük Doz",
+    "cadence": "Günlük 2 dk",
+    "readTime": "2 dk okuma",
+    "title": "James Webb Uzay Teleskobu Neden Altın Ayna Kullanıyor?",
+    "summary": "Kızılötesi ışığı en verimli yansıtan yüzey kaplamasının arkasındaki basit ama dahice fizik.",
+    "gradient": "from-amber-950/60 via-slate-900 to-slate-950",
+    "accent": "text-amber-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><polygon points=\"60,14 74,22 74,38 60,46 46,38 46,22\" fill=\"rgba(245,158,11,0.25)\" stroke=\"#FBBF24\" stroke-width=\"1.8\"/></svg>",
+    "content": [
+      "Uzak galaksilerden gelen ışık kırmızıya kayarak kızılötesi bölgeye düşer.",
+      "Mikroskobik altın kaplama kızılötesi fotonları %98 oranında yansıtır."
+    ]
+  },
+  {
+    "id": 6,
+    "category": "veri",
+    "categoryLabel": "Makale & Veri Analizi",
+    "cadence": "Kariyer Notu",
+    "readTime": "5 dk okuma",
+    "title": "NASA ADS ve arXiv’de Kaybolmadan Literatür Taraması",
+    "summary": "Lisans tezine veya yaz stajına hazırlanırken binlerce PDF arasında doğru makaleyi bulma taktikleri.",
+    "gradient": "from-emerald-950/60 via-slate-900 to-indigo-950/60",
+    "accent": "text-emerald-300",
+    "svgIcon": "<svg viewBox=\"0 0 120 70\" class=\"w-full h-full\"><rect x=\"30\" y=\"16\" width=\"60\" height=\"38\" rx=\"4\" fill=\"none\" stroke=\"#34D399\" stroke-width=\"1.8\"/><line x1=\"40\" y1=\"28\" x2=\"80\" y2=\"28\" stroke=\"#6EE7B7\" stroke-width=\"1.8\"/></svg>",
+    "content": [
+      "Başlık, özet ve şekil altı yazılarını tarayan 3 geçişli okuma yöntemini uygula."
+    ]
+  }
+]
